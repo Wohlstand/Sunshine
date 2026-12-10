@@ -37,6 +37,7 @@ readonly DISTRO_ARCH="arch"
 readonly DISTRO_DEBIAN="debian"
 readonly DISTRO_FEDORA="fedora"
 readonly DISTRO_UBUNTU="ubuntu"
+readonly DISTRO_MINT="linuxmint"
 readonly UBUNTU_APPSTREAM_GLIB_REMOVAL_VERSION="26.10"
 
 function setup_cuda_system_package_environment() {
@@ -977,6 +978,15 @@ cat /etc/os-release
 source /etc/os-release
 distro="$ID"
 version="${VERSION_ID:-}"
+
+if [[ "$distro" == "${DISTRO_MINT}" ]]; then
+    distro=ubuntu
+    if [[ "$version" == "21.3" || "$version" == "21.2" || "$version" == "21.1" || "$version" == "21" ]]; then
+        version=22.04
+    elif [[ "$version" == "22.3" || "$version" == "22.2" || "$version" == "22.1" || "$version" == "22" ]]; then
+        version=24.04
+    fi
+fi
 
 case "${distro}:${version}" in
   "${DISTRO_ARCH}":*)
