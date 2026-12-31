@@ -993,6 +993,8 @@ if [[ "$distro" == "${DISTRO_MINT}" ]]; then
         version=22.04
     elif [[ "$version" == "22.3" || "$version" == "22.2" || "$version" == "22.1" || "$version" == "22" ]]; then
         version=24.04
+    elif [[ "$version" == "23.3" || "$version" == "23.2" || "$version" == "23.1" || "$version" == "23" ]]; then
+        version=26.04
     fi
 fi
 
